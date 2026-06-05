@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yami's Totally Unfinished Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #3a7d44;
+    --green-light: #5aad67;
+    --yellow: #f5c842;
+    --yellow-light: #fde97a;
+    --white: #fffdf4;
+    --cream: #f7f2e4;
+    --brown: #5c3d1e;
+    --brown-light: #8b5e3c;
+    --text: #2d2010;
+    --faded: #9a8060;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: #e8f5e0;
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(245,200,66,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(244,167,185,0.2) 0%, transparent 40%);
+    font-family: 'Nunito', sans-serif;
+    padding: 40px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .bg-daisies { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .bg-daisy { position: absolute; opacity: 0.1; animation: floatDaisy linear infinite; }
+  @keyframes floatDaisy {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.1; } 90% { opacity: 0.1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+  .card {
+    width: 560px; max-width: 100%;
+    background: var(--white);
+    border-radius: 20px;
+    border: 3px solid var(--green);
+    box-shadow: 6px 6px 0 var(--green), 0 20px 60px rgba(58,125,68,0.15);
+    position: relative; z-index: 1;
+    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .card-deco { position: absolute; font-size: 32px; animation: wobble 3s ease-in-out infinite; }
+  .card-deco.tl { top: -18px; left: 16px; animation-delay: 0s; }
+  .card-deco.tr { top: -18px; right: 16px; animation-delay: 0.5s; }
+  .card-deco.bl { bottom: -18px; left: 16px; animation-delay: 1s; }
+  .card-deco.br { bottom: -18px; right: 16px; animation-delay: 1.5s; }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+  .header {
+    background: var(--green);
+    border-radius: 16px 16px 0 0;
+    padding: 32px 36px 36px;
+    text-align: center;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 24px;
+    background: var(--white);
+    border-radius: 50% 50% 0 0 / 24px 24px 0 0;
+  }
+  .header-animals { font-size: 28px; margin-bottom: 8px; letter-spacing: 6px; }
+  .title-badge {
+    display: inline-block;
+    background: var(--yellow); border: 2px solid var(--brown);
+    border-radius: 8px; padding: 4px 16px;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--brown);
+    margin-bottom: 10px; transform: rotate(-1deg);
+  }
+  .title-main {
+    font-family: 'Fredoka One', cursive;
+    font-size: 34px; font-weight: 400;
+    color: var(--white); line-height: 1.15;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+  }
+  .title-main .name { color: var(--yellow-light); }
+  .title-sub { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 8px; font-style: normal; }
+  .body { padding: 28px 36px 36px; }
+  .counter-strip {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--cream); border: 2px dashed rgba(58,125,68,0.25);
+    border-radius: 10px; padding: 10px 16px; margin-bottom: 20px;
+  }
+  .counter-label { font-size: 10px; color: var(--brown); font-weight: 800; white-space: nowrap; }
+  .counter-nums { font-family: 'Fredoka One', cursive; font-size: 18px; color: var(--green); font-weight: 400; }
+  .list-items { display: flex; flex-direction: column; gap: 6px; }
+  .empty-state { text-align: center; padding: 32px 0; font-size: 14px; color: var(--faded); font-style: italic; }
+  .list-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--cream); border: 2px solid transparent;
+    border-radius: 12px; padding: 10px 14px;
+    transition: all 0.2s;
+    animation: slideIn 0.3s ease both;
+  }
+  .list-item:hover { border-color: rgba(58,125,68,0.25); }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .item-emoji { font-size: 18px; flex-shrink: 0; transition: transform 0.3s; }
+  .list-item:hover .item-emoji { transform: scale(1.2) rotate(10deg); }
+  .item-text { flex: 1; font-size: 14px; color: var(--text); font-weight: 600; line-height: 1.4; }
+  .item-text.done { text-decoration: line-through; color: var(--faded); font-weight: 400; }
+  .item-check {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 2.5px solid var(--green-light); background: white;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; flex-shrink: 0; transition: all 0.2s; color: transparent;
+  }
+  .item-check:hover { transform: scale(1.1); border-color: var(--green); }
+  .item-check.checked { background: var(--green); border-color: var(--green); color: white; }
+  .item-delete {
+    background: none; border: none; font-size: 14px; cursor: pointer;
+    opacity: 0.2; transition: opacity 0.2s; color: var(--brown); padding: 2px;
+  }
+  .item-delete:hover { opacity: 0.7; }
+  .admin-panel { margin-top: 24px; padding-top: 20px; border-top: 2px dashed rgba(58,125,68,0.2); }
+  .add-row { display: flex; gap: 10px; }
+  .add-input {
+    flex: 1; background: var(--cream); border: 2px solid rgba(58,125,68,0.3);
+    border-radius: 12px; padding: 10px 16px;
+    font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 600;
+    color: var(--text); outline: none; transition: border-color 0.2s;
+  }
+  .add-input::placeholder { color: var(--faded); font-weight: 400; }
+  .add-input:focus { border-color: var(--green); }
+  .add-btn {
+    background: var(--green); color: white; border: none; border-radius: 12px;
+    padding: 10px 18px; font-family: 'Fredoka One', cursive; font-size: 15px;
+    font-weight: 400; cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 3px 0 #2d6235;
+  }
+  .add-btn:hover { transform: translateY(-1px); }
+  .add-btn:active { transform: translateY(1px); box-shadow: none; }
+  .logout-btn {
+    background: none; border: none; font-size: 11px; color: var(--faded);
+    cursor: pointer; margin-top: 12px; display: block; text-align: right;
+    width: 100%; font-family: 'Nunito', sans-serif; opacity: 0.5; transition: opacity 0.2s;
+  }
+  .logout-btn:hover { opacity: 1; }
+  .pw-gate { margin-top: 24px; padding-top: 20px; border-top: 2px dashed rgba(58,125,68,0.2); text-align: center; }
+  .pw-label { font-size: 12px; color: var(--faded); font-weight: 600; margin-bottom: 12px; letter-spacing: 1px; }
+  .pw-row { display: flex; gap: 10px; justify-content: center; }
+  .pw-input {
+    background: var(--cream); border: 2px solid rgba(58,125,68,0.3);
+    border-radius: 12px; padding: 8px 16px;
+    font-family: 'Nunito', sans-serif; font-size: 14px; color: var(--text);
+    outline: none; width: 150px; text-align: center; letter-spacing: 4px; font-weight: 700;
+  }
+  .pw-btn {
+    background: var(--yellow); border: 2px solid var(--brown);
+    border-radius: 12px; padding: 8px 16px;
+    font-family: 'Fredoka One', cursive; font-size: 14px; font-weight: 400;
+    color: var(--brown); cursor: pointer; transition: all 0.2s;
+  }
+  .pw-btn:hover { transform: scale(1.05); }
+  .pw-error { font-size: 12px; color: #c0392b; margin-top: 8px; font-style: italic; opacity: 0; transition: opacity 0.3s; font-weight: 600; }
+  .pw-error.show { opacity: 1; }
+  .footer { text-align: center; margin-top: 32px; font-size: 22px; letter-spacing: 8px; opacity: 0.3; }
+</style>
+</head>
+<body>
+
+<div class="bg-daisies" id="bg-daisies"></div>
+
+<div class="card">
+  <div class="card-deco tl">🌼</div>
+  <div class="card-deco tr">🐝</div>
+  <div class="card-deco bl">🐸</div>
+  <div class="card-deco br">🦊</div>
+
+  <div class="header">
+    <div class="header-animals">🐸 🌼 🦊 🌼 🐝</div>
+    <div class="title-badge">🌿 official document 🌿</div>
+    <div class="title-main"><span class="name">Yami</span>'s Totally<br>Unfinished Business</div>
+    <div class="title-sub">your personal favorite little collection, written by your favorite author 😸</div>
+  </div>
+
+  <div class="body">
+    <div class="counter-strip">
+      <span class="counter-label"><em><strong>Your beloved chaotic adventure count</strong></em> 😼</span>
+      <span class="counter-nums" id="counter">0 / 0</span>
+    </div>
+    <div style="font-size:11px; color:var(--faded); text-align:right; margin-top:-12px; margin-bottom:16px; font-style:italic;">Complete slowly but surely... 🐢</div>
+
+    <div class="list-items" id="list-items">
+      <div class="empty-state" id="empty-state">
+        Nothing here yet... 🌱<br>
+        <small style="opacity:0.6">the list is being grown with care</small>
+      </div>
+    </div>
+
+    <div class="pw-gate" id="pw-gate">
+      <div class="pw-label">🔒 editor access</div>
+      <div class="pw-row">
+        <input class="pw-input" type="password" id="pw-input" placeholder="✿ ✿ ✿" maxlength="20"/>
+        <button class="pw-btn" onclick="checkPassword()">Enter 🌼</button>
+      </div>
+      <div class="pw-error" id="pw-error">nope, try again 🐸</div>
+    </div>
+
+    <div class="admin-panel" id="admin-panel" style="display:none">
+      <div class="add-row">
+        <input class="add-input" type="text" id="new-item" placeholder="Add something to the list..." maxlength="200"/>
+        <button class="add-btn" onclick="addItem()">Add 🌼</button>
+      </div>
+      <button class="logout-btn" onclick="logout()">🔓 log out</button>
+    </div>
+
+    <div class="footer">🌼 🐝 🌼</div>
+  </div>
+</div>
+
+<script>
+  const ADMIN_PASSWORD = "choco";
+  const STORAGE_KEY = "yami_list_v2";
+  const EMOJIS = ["🌼","🐸","🦊","🐝","🍀","🌸","🌿","✨","🍃","🌻","🦋","🐾"];
+  let items = [];
+  let isAdmin = false;
+
+  const bgContainer = document.getElementById('bg-daisies');
+  ["🌼","🌸","🌼","🐝","🍀","🌿","🌼","🌸","🌼"].forEach((em) => {
+    const el = document.createElement('div');
+    el.className = 'bg-daisy';
+    el.textContent = em;
+    el.style.left = (Math.random() * 100) + '%';
+    el.style.animationDuration = (12 + Math.random() * 10) + 's';
+    el.style.animationDelay = (Math.random() * 15) + 's';
+    el.style.fontSize = (16 + Math.random() * 20) + 'px';
+    bgContainer.appendChild(el);
+  });
+
+  function load() {
+    try { const s = localStorage.getItem(STORAGE_KEY); if (s) items = JSON.parse(s); } catch(e) { items = []; }
+    render();
+  }
+  function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch(e) {} }
+
+  function render() {
+    const container = document.getElementById('list-items');
+    const empty = document.getElementById('empty-state');
+    const counter = document.getElementById('counter');
+    const done = items.filter(i => i.done).length;
+    counter.textContent = done + ' / ' + items.length;
+    if (items.length === 0) {
+      container.innerHTML = '';
+      container.appendChild(empty);
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    container.innerHTML = '';
+    items.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'list-item';
+      div.style.animationDelay = (idx * 0.05) + 's';
+      const emoji = document.createElement('span');
+      emoji.className = 'item-emoji';
+      emoji.textContent = item.emoji || EMOJIS[idx % EMOJIS.length];
+      const text = document.createElement('span');
+      text.className = 'item-text' + (item.done ? ' done' : '');
+      text.textContent = item.text;
+      const check = document.createElement('div');
+      check.className = 'item-check' + (item.done ? ' checked' : '');
+      check.innerHTML = item.done ? '✓' : '';
+      check.onclick = () => { items[idx].done = !items[idx].done; save(); render(); };
+      div.appendChild(emoji);
+      div.appendChild(text);
+      div.appendChild(check);
+      if (isAdmin) {
+        const del = document.createElement('button');
+        del.className = 'item-delete';
+        del.textContent = '✕';
+        del.onclick = () => { items.splice(idx, 1); save(); render(); };
+        div.appendChild(del);
+      }
+      container.appendChild(div);
+    });
+  }
+
+  function addItem() {
+    const input = document.getElementById('new-item');
+    const text = input.value.trim();
+    if (!text) return;
+    items.push({ text, done: false, emoji: EMOJIS[items.length % EMOJIS.length] });
+    input.value = '';
+    save(); render();
+    input.focus();
+  }
+
+  function checkPassword() {
+    const val = document.getElementById('pw-input').value;
+    const err = document.getElementById('pw-error');
+    if (val === ADMIN_PASSWORD) {
+      isAdmin = true;
+      document.getElementById('pw-gate').style.display = 'none';
+      document.getElementById('admin-panel').style.display = 'block';
+      render();
+    } else {
+      err.classList.add('show');
+      document.getElementById('pw-input').value = '';
+      setTimeout(() => err.classList.remove('show'), 2500);
+    }
+  }
+
+  function logout() {
+    isAdmin = false;
+    document.getElementById('pw-gate').style.display = 'block';
+    document.getElementById('admin-panel').style.display = 'none';
+    render();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('pw-input').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.activeElement.id === 'new-item') addItem(); });
+    load();
+  });
+</script>
+</body>
+</html>
